@@ -2,7 +2,7 @@ plugins {
     `java-library`
     `maven-publish`
     id("com.gradleup.shadow") version "9.6.1"
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.23"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
     id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
@@ -31,10 +31,15 @@ repositories {
 
 dependencies {
     compileOnly("com.github.amnoah.betterreload:api:v1.0.0")
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.19")
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.22") {
+        // Paper 26.4.1 ships newer versions than WorldEdit's strict "Mojang provides" constraints.
+        exclude(group = "com.google.guava", module = "guava")
+        exclude(group = "com.google.code.gson", module = "gson")
+        exclude(group = "it.unimi.dsi", module = "fastutil")
+    }
     compileOnly("com.github.GriefPrevention:GriefPrevention:16.18.7")
     implementation("org.bstats:bstats-bukkit:3.1.0")
-    paperweight.paperDevBundle("26.2.build.+")
+    paperweight.paperDevBundle("26.4.1.build.+")
 }
 
 java {
@@ -46,7 +51,7 @@ tasks {
     javadoc {
         options.encoding = "UTF-8"
         (options as StandardJavadocDocletOptions).apply {
-            links("https://jd.papermc.io/paper/26.2/")
+            links("https://jd.papermc.io/paper/26.4.1/")
             title = "${project.name} ${project.version} API"
             addStringOption("Xdoclint:none", "-quiet") // Suppress warnings for missing Javadoc
         }
@@ -76,7 +81,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.2")
+        minecraftVersion("26.4.1")
         downloadPlugins {
             modrinth("luckperms", "v5.5.71-bukkit")
         }
