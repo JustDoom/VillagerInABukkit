@@ -78,7 +78,7 @@ tasks {
     runServer {
         minecraftVersion("26.2")
         downloadPlugins {
-            modrinth("luckperms", "v5.5.71-bukkit")
+            modrinth("luckperms", "v5.5.95-bukkit")
         }
         dependsOn(shadowJar)
     }
