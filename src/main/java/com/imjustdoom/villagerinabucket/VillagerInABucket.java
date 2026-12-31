@@ -3,6 +3,7 @@ package com.imjustdoom.villagerinabucket;
 import com.imjustdoom.villagerinabucket.listener.DispenserListener;
 import com.imjustdoom.villagerinabucket.listener.InteractListener;
 import com.imjustdoom.villagerinabucket.listener.ReloadListener;
+import com.imjustdoom.villagerinabucket.listener.protection.GriefPreventionProtectionListener;
 import com.imjustdoom.villagerinabucket.listener.protection.WorldGuardProtectionListener;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -81,7 +82,7 @@ public class VillagerInABucket extends JavaPlugin implements Listener {
             getLogger().info("Detected WorldGuard, registered listener integration");
         }
         if (pluginManager.isPluginEnabled("GriefPrevention")) {
-            pluginManager.registerEvents(new WorldGuardProtectionListener(), this);
+            pluginManager.registerEvents(new GriefPreventionProtectionListener(), this);
             getLogger().info("Detected GriefPrevention, registered listener integration");
         }
 
