@@ -39,7 +39,7 @@ public class VillagerInABucket extends JavaPlugin implements Listener {
     public static TextColor TEXT_COLOR = TextColor.color(2, 220, 5);
 
     public NamespacedKey key = new NamespacedKey(this, "villager_data");
-
+    public NamespacedKey pickupTickKey = new NamespacedKey(this, "pickup_tick");
 
     public VillagerInABucket() {
         INSTANCE = this;

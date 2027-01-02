@@ -6,10 +6,7 @@ import com.imjustdoom.villagerinabucket.VillagerInABucket;
 import com.imjustdoom.villagerinabucket.event.PreVillagerPickupEvent;
 import com.imjustdoom.villagerinabucket.event.VillagerPickupEvent;
 import net.kyori.adventure.text.Component;
-import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -20,6 +17,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.HashMap;
 
@@ -92,7 +90,9 @@ public class InteractListener implements Listener {
         if (event.getInteractionPoint() == null || itemStack == null) return;
 
         // Check if the action is related to a villager in a bucket item
-        if (!event.getAction().isRightClick() || !BucketUtil.isVillagerBucket(itemStack)) return;
+        if (!event.getAction().isRightClick() || !BucketUtil.isVillagerBucket(itemStack)
+                // Check if the place attempt is during the same tick as the pickup tick, fixes an issue with insta place for Zombie Villagers
+            || itemStack.getItemMeta().getPersistentDataContainer().getOrDefault(VillagerInABucket.get().pickupTickKey, PersistentDataType.INTEGER, 0) == Bukkit.getCurrentTick()) return;
         event.setCancelled(true);
 
         // Return after cancelling event if a block is null because it is either air or water which could override the villager

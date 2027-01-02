@@ -130,6 +130,7 @@ public class BucketUtil {
                         lore.add(Component.text("Baby", TextColor.color(Color.GRAY.asRGB()), TextDecoration.ITALIC));
                     }
                     meta.lore(lore);
+                    System.out.println(zombieVillager.getVillagerProfession());
                 }
                 case WanderingTrader wanderingTrader -> {
                     meta.itemName(Component.text("Wandering Trader In A Bucket"));
@@ -143,6 +144,7 @@ public class BucketUtil {
             }
             meta.getPersistentDataContainer().set(VillagerInABucket.get().key, PersistentDataType.BYTE_ARRAY, Bukkit.getUnsafe().serializeEntity(entity));
             meta.setMaxStackSize(1);
+            meta.getPersistentDataContainer().set(VillagerInABucket.get().pickupTickKey, PersistentDataType.INTEGER, Bukkit.getCurrentTick());
         });
     }
 

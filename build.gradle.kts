@@ -76,7 +76,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.2")
+        minecraftVersion("26.4.1")
         downloadPlugins {
             modrinth("luckperms", "v5.5.95-bukkit")
         }
